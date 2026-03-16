@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Delta Options Dashboard — Dark Crypto Theme ── */
+/* Inspired by terminal trading interfaces: deep navy/slate backgrounds, amber accent */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 220 20% 8%;
+    --foreground: 220 10% 90%;
+    --card: 220 18% 11%;
+    --card-foreground: 220 10% 90%;
+    --popover: 220 20% 10%;
+    --popover-foreground: 220 10% 90%;
+
+    /* Accent — Amber/Orange (trading gold) */
+    --primary: 38 95% 58%;
+    --primary-foreground: 220 20% 8%;
+
+    /* Secondary — cool blue */
+    --secondary: 210 40% 20%;
+    --secondary-foreground: 210 30% 85%;
+
+    /* Muted surfaces */
+    --muted: 220 16% 14%;
+    --muted-foreground: 220 10% 55%;
+
+    /* Accent */
+    --accent: 220 16% 16%;
+    --accent-foreground: 220 10% 90%;
+
+    /* Semantic */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 38 95% 58%;
+
+    /* Radius */
+    --radius: 0.5rem;
+
+    /* Charts */
+    --chart-1: 38 95% 58%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 0 72% 60%;
+    --chart-4: 200 80% 55%;
+    --chart-5: 270 60% 65%;
+
+    /* Custom tokens */
+    --color-call: 142 71% 45%;
+    --color-put: 0 72% 60%;
+    --color-atm: 38 95% 58%;
+    --color-iv: 200 80% 55%;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .text-call { color: hsl(var(--color-call)); }
+  .text-put  { color: hsl(var(--color-put)); }
+  .text-atm  { color: hsl(var(--color-atm)); }
+  .text-iv   { color: hsl(var(--color-iv)); }
+
+  .bg-call-subtle { background: hsl(var(--color-call) / 0.08); }
+  .bg-put-subtle  { background: hsl(var(--color-put)  / 0.08); }
+  .bg-atm-subtle  { background: hsl(var(--color-atm)  / 0.12); }
+
+  .border-call { border-color: hsl(var(--color-call) / 0.3); }
+  .border-put  { border-color: hsl(var(--color-put)  / 0.3); }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 99px; }
+
+  .table-cell-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-size: 0.75rem;
+    text-align: right;
+  }
+  .table-cell-strike {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+  }
+}
